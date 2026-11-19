@@ -1,0 +1,176 @@
+
+@startuml UseCases
+left to right direction
+'top to bottom direction
+skinparam linetype ortho
+
+'Use cases
+rectangle "Nexus" {
+  package "User Management" {
+    usecase "sign in/up" as SR01_1
+    usecase "Manage User Accounts" as SR01_2
+  }
+
+  package "Resource Management" {
+    usecase "View/Download Resource" as SR02_1
+    usecase "Update Resource" as SR02_2
+    usecase "Review Resource" as SR02_3
+    usecase "Manage Resource Versions" as SR02_4
+  }
+
+  package "Assignment Management" {
+    usecase "Assign Specialist" as SR03_1
+    usecase "Manage Availability" as SR03_2
+    usecase "View Assignment" as SR03_3
+  }
+
+  package "Record Management" {
+    usecase "Create Inspection Record" as SR04_1
+    usecase "Update Inspection Record" as SR04_2
+    usecase "View Records" as SR04_3
+  }
+
+  package "Project Management" {
+    usecase "Create Project" as SR05_1
+    usecase "Manage Project Members" as SR05_2
+    usecase "View Project" as SR05_3
+  }
+
+  package "Databse" {
+    usecase "Find/store user information into database" as SR06_1
+    usecase "Find/store resource information into database" as SR06_2
+    usecase "Find/store assignment information into database" as SR06_3
+    usecase "Find/store record information data into database" as SR06_4
+    usecase "Find/store project information into database" as SR06_5
+    usecase "Data not exist or store failed" as SR06_6
+  }
+  usecase "Every users access system through browsers" as SR08
+
+  package "StorageSpace"{
+    usecase "Retrieve file from temporary/shared/user-only space" as SR09
+    usecase "Retrieve file failed" as SR09_2
+  }
+}
+' Associations
+' user management
+SR01_1 ..> SR06_1 : <<include>>
+SR01_2 ..> SR06_1 : <<include>>
+' Resource management
+SR02_1 ..> SR06_2 : <<include>>
+SR02_2 ..> SR06_2 : <<include>>
+SR02_3 ..> SR02_4 : <<include>>
+SR02_4 ..> SR06_2 : <<include>>
+' Assignment management
+SR03_1 ..> SR06_3 : <<include>>
+SR03_2 ..> SR06_3 : <<include>>
+SR03_3 ..> SR06_3 : <<include>>
+' Record management
+SR04_1 ..> SR06_4 : <<include>>
+SR04_2 ..> SR06_4 : <<include>>
+SR04_3 ..> SR06_4 : <<include>>
+' Project management
+SR05_1 ..> SR06_5 : <<include>>
+SR05_2 ..> SR06_5 : <<include>>
+SR05_3 ..> SR06_5 : <<include>>
+' Data storage
+SR06_1 ..> SR09 : <<include>>
+SR06_2 ..> SR09 : <<include>>
+SR06_3 ..> SR09 : <<include>>
+SR06_4 ..> SR09 : <<include>>
+SR06_5 ..> SR09 : <<include>>
+SR06_1 <.. SR06_6 : <<extend>>
+SR06_2 <.. SR06_6 : <<extend>>
+SR06_3 <.. SR06_6 : <<extend>>
+SR06_4 <.. SR06_6 : <<extend>>
+SR06_5 <.. SR06_6 : <<extend>>
+' StorageSpace
+SR09 <.. SR09_2 : <<extend>>
+
+
+' User privilege
+actor Officer
+actor Administrator
+actor Engineer
+actor Partner
+actor Client
+
+Officer --> SR01_1
+' Officer --> SR01_2
+Officer --> SR02_1
+Officer --> SR02_2
+' Officer --> SR02_3
+' Officer --> SR02_4
+Officer --> SR03_1
+' Officer --> SR03_2
+Officer --> SR03_3
+' Officer --> SR04_1
+' Officer --> SR04_2
+Officer --> SR04_3
+Officer --> SR05_1
+Officer --> SR05_2
+Officer --> SR05_3
+
+Administrator --> SR01_1
+Administrator --> SR01_2
+Administrator --> SR02_1
+Administrator --> SR02_2
+Administrator --> SR02_3
+Administrator --> SR02_4
+Administrator --> SR03_1
+Administrator --> SR03_2
+Administrator --> SR03_3
+Administrator --> SR04_1
+Administrator --> SR04_2
+Administrator --> SR04_3
+Administrator --> SR05_1
+Administrator --> SR05_2
+Administrator --> SR05_3
+
+Engineer --> SR01_1
+' Engineer --> SR01_2
+Engineer --> SR02_1
+Engineer --> SR02_2
+Engineer --> SR02_3
+' Engineer --> SR02_4
+' Engineer --> SR03_1
+' Engineer --> SR03_2
+Engineer --> SR03_3
+Engineer --> SR04_1
+Engineer --> SR04_2
+Engineer --> SR04_3
+Engineer --> SR05_1
+Engineer --> SR05_2
+Engineer --> SR05_3
+
+Partner --> SR01_1
+' Partner --> SR01_2
+Partner --> SR02_1
+Partner --> SR02_2
+' Partner --> SR02_3
+' Partner --> SR02_4
+' Partner --> SR03_1
+' Partner --> SR03_2
+Partner --> SR03_3
+' Partner --> SR04_1
+' Partner --> SR04_2
+Partner --> SR04_3
+' Partner --> SR05_1
+' Partner --> SR05_2
+Partner --> SR05_3
+
+Client --> SR01_1
+' Client --> SR01_2
+Client --> SR02_1
+Client --> SR02_2
+' Client --> SR02_3
+' Client --> SR02_4
+Client --> SR03_1
+' Client --> SR03_2
+Client --> SR03_3
+' Client --> SR04_1
+' Client --> SR04_2
+Client --> SR04_3
+' Client --> SR05_1
+' Client --> SR05_2
+' Client --> SR05_3
+@enduml
