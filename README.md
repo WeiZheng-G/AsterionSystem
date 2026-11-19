@@ -6,5 +6,5 @@ This is a coursework of finction project 'AsterionNexus', aiming to practise sof
 
 Origin: [pdf](doc/Casestudy-AsterionNexus_copy.pdf)
 
-## Report
+## Design summary
 [Nexus Report](doc/Report.pdf) #Incomplete
