@@ -1,4 +1,3 @@
-
 @startuml UseCases
 left to right direction
 'top to bottom direction
@@ -7,8 +6,9 @@ skinparam linetype ortho
 'Use cases
 rectangle "Nexus" {
   package "User Management" {
-    usecase "sign in/up" as SR01_1
+    usecase "Login" as SR01_1
     usecase "Manage User Accounts" as SR01_2
+    usecase "Sign-up" as SR01_3
   }
 
   package "Resource Management" {
@@ -55,6 +55,7 @@ rectangle "Nexus" {
 ' user management
 SR01_1 ..> SR06_1 : <<include>>
 SR01_2 ..> SR06_1 : <<include>>
+SR01_3 ..> SR06_1 : <<include>>
 ' Resource management
 SR02_1 ..> SR06_2 : <<include>>
 SR02_2 ..> SR06_2 : <<include>>
@@ -96,6 +97,7 @@ actor Client
 
 Officer --> SR01_1
 ' Officer --> SR01_2
+Officer --> SR01_3
 Officer --> SR02_1
 Officer --> SR02_2
 ' Officer --> SR02_3
@@ -112,6 +114,7 @@ Officer --> SR05_3
 
 Administrator --> SR01_1
 Administrator --> SR01_2
+Administrator --> SR01_3
 Administrator --> SR02_1
 Administrator --> SR02_2
 Administrator --> SR02_3
@@ -128,9 +131,10 @@ Administrator --> SR05_3
 
 Engineer --> SR01_1
 ' Engineer --> SR01_2
+Engineer --> SR01_3
 Engineer --> SR02_1
 Engineer --> SR02_2
-Engineer --> SR02_3
+'Engineer --> SR02_3
 ' Engineer --> SR02_4
 ' Engineer --> SR03_1
 ' Engineer --> SR03_2
@@ -144,6 +148,7 @@ Engineer --> SR05_3
 
 Partner --> SR01_1
 ' Partner --> SR01_2
+Partner --> SR01_3
 Partner --> SR02_1
 Partner --> SR02_2
 ' Partner --> SR02_3
@@ -160,6 +165,7 @@ Partner --> SR05_3
 
 Client --> SR01_1
 ' Client --> SR01_2
+Client --> SR01_3
 Client --> SR02_1
 Client --> SR02_2
 ' Client --> SR02_3

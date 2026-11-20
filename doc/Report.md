@@ -39,9 +39,35 @@ No explicit non-functionality requirements required from case study. However, th
 |NFR02|Usability|Cross-platform Usability|User interface should remain usable on desktop and mobile browsers|
 
 # 3. Use Case Model
+
+## 3.1. Use Case
 In accordance with the above requirements, here is an user case diagram that inlcudes every involved users (see 2.2. User List) and main systems operations required.
 
 ![image](../puml/UseCases.png)
+
+## 3.2. Use Case Descriptions
+Below is detailed descriptions table for each included user cases (see 3.1. Use Case).
+
+|Name|Initiator|Goal|Main success scenario|Extensions|
+|----|---------|----|---------------------|----------|
+|Login|All users|Use ID/Password to login into service|1. User login request<br>2. ID/Password validation via database<br>3. Login successful/failed by database response|-|
+|Manage User Accounts|Administrator|Use authorised ID/Password to manage user account|1. login access request<br>2. ID/Password validation via database<br>3. Login successful/failed by databse response<br>4.View/modify user account information request to databse<br>5. database responses data or save modified data |-|
+|Sign-up|All users|Save valid user account info into database|1. Enter account info and request<br>2. Validation check <br>3. Sign-up successful or failed by databse response|-|
+|View/Download Resource|All users|View/Download resource from databse and storage space|1. View/download request<br>2. Retrieve resource storage location from database<br>3. Copy resource from location into temporary space<br>4. View/download file from temporary space|-|
+|Update Resource|All users|Update resource info in databse and storage space|1. Update request<br>2. Retrieve resource storage location from database<br>3. Copy new resource into temporary space<br>4. Wait review|-|
+|Review Resource|Administrator|Update resource info in databse and storage space|1. Review request<br>2. Retrieve resource storage location from database<br>3. Review pass/reject<br>4. Move new resource from temporary space into product space or delete(review reject)|-|
+|Manage Resource Versions|Administrator|Manage resources|1. Manage request<br>2. Retrieve resource storage location from database<br>3. View/Delete resources request<br>4. Resources are viewed/deleted from databse and storage space|-|
+|Assign Specialist|Officer, Administrator, Client|Successful assign engineers|1. Availability check request<br>2. Assign request<br>3. Assign confirmation|-|
+|Management Availability|Administrator|Manage engineer information|1. Manage request<br>2. View/update engineer information|-|
+|View Assignment|All users|View existing assignment|1. View request<br>2. View existing assignment information from database response|-|
+|Create Inspection Record|Administrator, Engineer|Create record ticket into database|1. Create request<br>2. Enter record information<br>3. Save record into databse|-|
+|Update Inspection Record|Administrator, Engineer|Update existing record ticket from database|1. Enter record id and update request<br>2. Enter update information<br>3. Save record into databse|-|
+|View Records|All users|View existing record ticket from database|1. Enter record id and view request<br>2. View record from databse|-|
+|Create Project|Officer, Administrator, Engineer|Create project into database|1. Create request<br>2. Enter project information<br>3. Save project into databse|-|
+|Manage Project Members|Officer, Administrator, Engineer|Update existing project members|1. Enter project id and update request<br>2. Enter member information<br>3. Save project into databse|-|
+|View Project|All users except client|View existing project from database|1. Enter project id and view request<br>2. View project information from databse|-|
+|Database operation|Above request events|Receive request/Retrieve data/Response|1. Receive user/resource/assignment/record/project information query<br>2. Retrieve/Store data<br>3. response successful flag|2. Data not exist or store failed, response failed flag|
+|Storage space operation|Above request events|Receive request/Retrieve file/Response|1. Receive events request<br>2. Retrieve/Store resources and move/copy files into proper location<br>3. response successful flag|2. file not exist or store failed, response failed flag|
 
 # X. Business Rules
 |ID|Title|Constraints|Corresponding System Requirements|
