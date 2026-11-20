@@ -1,26 +1,30 @@
 @startuml BusinessConceptModel
 left to right direction
 ' user management
-class User
+class Officer
+class Administrator
+class Engineer
+class Partner
+class Client
 class Account
-class AccountType
-class ID
-class Password
-User "1" -- "0..*" Account : owns
-Account "1" -- "1" ID : has
-ID "1" -- "1" Password : uses
-ID "1" -- "1" AccountType : has
+Officer "1" -- "1" Account : owns
+Administrator "1" -- "1" Account : owns
+Engineer "1" -- "1" Account : owns
+Partner "1" -- "1" Account : owns
+Client "1" -- "1" Account : owns
 ' resource management
 class resource
-class resourceType
-User "1" -- "0..*" resource : views/owns
-resource "1" -- "1" resourceType : has
+Account "1" -- "0..*" resource : views/owns
 ' Assignment management
-class Engineer
+class Assignment
 class Inspection
-User "1" -- "0..*" Engineer : assigns
-Engineer "1" -- "0..*" Inspection : assigned
+Account "1" -- "0..*" Assignment : assigns
+Assignment "1" -- "0..*" Inspection : assigned
+' Record management
+class Record
+Assignment "1" -- "0..*" Record : Creates
+Inspection "1" -- "1" Record
 ' Project Management
 class Project
-User "1" -- "0..*" Project : views/joins
+Account "1" -- "0..*" Project : views/joins
 @enduml

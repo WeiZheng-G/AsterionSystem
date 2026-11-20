@@ -1,0 +1,59 @@
+@startuml TypeModel
+left to right direction
+' user management
+class User {
+    Name: String
+    Account: Account
+}
+class Account {
+    userID: ID
+    password: Password
+    role: AccountType
+}
+class AccountType {
+    role: String
+}
+class ID {
+    ID: Integer
+}
+class Password {
+    password: String
+}
+User "1" -- "0..*" Account : owns
+Account "1" -- "1" ID : has
+ID "1" -- "1" Password : uses
+ID "1" -- "1" AccountType : has
+' resource management
+class resource{
+    Name: String
+    Size: Integer
+    Owner: User
+    Date: date
+    Type: resourceType
+}
+class resourceType{
+    Type: String
+}
+User "1" -- "0..*" resource : views/owns
+resource "1" -- "1" resourceType : has
+' Assignment management
+class AssignTicket{
+    ID: Integer
+    Engineer: User
+    Date: date
+}
+User "1" -- "0..*" AssignTicket : assigns
+' Record management
+class Record{
+    ID: Integer
+    Owner: AssignTicket
+}
+AssignTicket "1" -- "0..*" Record : Creates
+' Project Management
+class Project{
+    ID: Integer
+    Owner: User
+    Date: date
+}
+User "1" -- "0..*" Project : views/joins
+@enduml

@@ -97,7 +97,30 @@ Below is business process model of each main bussiness services in this system.
 ## 5.4. Project Management
 ![image](../png/ProjectManagement.png)
 
-# X. Business Rules
+# 6. Type Model
+
+Below is type model of each elements from bussiness concept model, and an audit table showing refactoring from the business concept model is provided.
+
+## 6.1. Type Model diagram
+
+![image](../png/TypeModel.png)
+
+## 6.2. Audit table
+|Origin concept|Type Model element|Refactoring action|Explanation|
+|--------------|------------------|------------------|-----------|
+|Officer<br>Administrator<br>Engineer<br>Partner<br>Client|User<br>AccountType|Refined|Refined into an individual using this system|
+|Account|Account<br>ID<br>Password|Retained/Extracted|Extract into separate detailed type|
+|resource|resource<br>resourceType|Retained/Extracted|Extract into separate detailed type|
+|Assignment|AssignTicket|Refined|Refined into more detailed type using User type|
+|Inspection|-|Discarded|Not neccessary in system|
+|Record|Record|Retained/Refined|Retained and refined into detailed type using AssignTicket type|
+|Project|Project|Retained/Refined|Retained and refined into detailed type|
+
+# 7. Component Specifications
+
+## 7.1. Business Rules
+This table is showing assumed business rules from case study, each system requirements should apply and reflect these constraints as below.
+
 |ID|Title|Constraints|Corresponding System Requirements|
 |--|-----|-----------|-----------------------------|
 |CT01|Version Control|Resource should contain its name & modify date & accessibility status & privilage of user|SR02|
