@@ -1,6 +1,5 @@
 @startuml BusinessConceptModel
 left to right direction
-' skinparam linetype ortho
 ' user management
 class User
 class Account
@@ -24,13 +23,4 @@ Engineer "1" -- "0..*" Inspection : assigned
 ' Project Management
 class Project
 User "1" -- "0..*" Project : views/joins
-' databse
-class database
-database "1" -- "0..*" resource : saves
-database "1" -- "0..*" Project : saves
-database "1" -- "0..*" Account : saves
-database "1" -- "0..*" Engineer : saves
-' storagespace
-class StorageSpace
-StorageSpace "1" -- "0..*" resource
 @enduml
