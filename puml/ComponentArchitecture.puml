@@ -1,0 +1,55 @@
+@startuml ComponentArchitecture
+left to right direction
+' skinparam linetype ortho
+' UI
+rectangle "Browser" {
+    actor user
+    component "React UI" as UI
+}
+' Backend
+rectangle "Nexus" {
+    component "UserManagement" as UM
+    () "Interfaces" as UserI
+    UM - UserI
+
+    component "AssignManagement" as AM
+    () "Interfaces" as AssignI
+    AM - AssignI
+
+    component "RecordManagement" as RM
+    () "Interfaces" as RecordI
+    RM - RecordI
+
+    component "ProjectManagement" as PM
+    () "Interfaces" as ProjectI
+    PM - ProjectI
+
+    component "ResourceManagement" as ReM
+    () "Interfaces" as ResourceI
+    ReM - ResourceI
+
+    component "Database" as DB
+    () "Interfaces" as DBI
+    DB - DBI
+
+    component "StorageSpace" as ST
+    () "Interfaces" as STI
+    ST - STI
+}
+' Associations
+UI --( UserI
+UM --( AssignI
+UM --( RecordI
+UM --( ProjectI
+UM --( ResourceI
+UM --( DBI
+
+AM --( DBI
+RM --( DBI
+PM --( DBI
+ReM --( DBI
+
+ReM --( STI
+
+user --> UI
+@enduml

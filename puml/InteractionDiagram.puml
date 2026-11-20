@@ -1,0 +1,43 @@
+@startuml Interaction
+
+actor User
+participant "React" as B
+participant "UserManagement" as UM
+participant "ResourceManagement" as ReM
+participant "Record/Assign/Project Management" as RM
+database "Database" as DB
+database "StorageSpace" as SS
+
+' UserManagement
+== UserManagement ==
+User -> B : Enter ID and password
+B -> UM : login(ID, password)
+UM -> DB : Validate check
+DB --> UM : Return check result
+UM --> B : Return login result
+B --> User : Display result
+== ResourceManagement ==
+' ResourceManagement
+User -> B : Enter ID and password
+B -> UM : login
+UM -> ReM : Operations(e.g. view resource)
+ReM -> DB : Retrieve data
+DB --> ReM : Return file location
+ReM -> SS : Access file
+SS --> ReM: Return file
+ReM --> UM : Return file
+UM --> B : Return file
+B --> User: Display
+== Record/Assign/Project Management ==
+' Record/Assign/Project Management
+User -> B : Enter ID and password
+B -> UM : login
+UM -> RM : Operations(e.g. view record)
+RM -> DB : Retrieve data
+DB --> RM : Return data
+RM --> UM : Return data
+UM --> B : Return data
+B --> User: Display
+
+
+@enduml

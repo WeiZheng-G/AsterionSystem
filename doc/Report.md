@@ -1,3 +1,42 @@
+# Table of Contents
+
+1. Introduction
+2. Assumed Requirements
+<br>2.1. Buniness Objectives
+<br>2.2. User List
+<br>2.3. System Requirements (Functionality requirements)
+<br>2.4. Non-functionality requirements
+
+3. Use Case Model
+<br>3.1. Use Case
+<br>3.2. Use Case Descriptions
+
+4. Business Concept Model
+
+5. Business Process Model
+<br>5.1. Login
+<br>5.2. Sign-up
+<br>5.3. Resource Management
+<br>5.4. Assignment Management
+<br>5.5. Record Management
+<br>5.4. Project Management
+
+6. Type Model
+<br>6.1. Type Model diagram
+<br>6.2. Audit table
+
+7. Component Specifications
+<br>7.1. Business Rules
+<br>7.2. System Interfaces
+
+8. Component Architecture
+<br>8.1. Component Architecture Diagram
+<br>8.2. Interaction Diagram
+
+9. Appendix: Case Study
+
+<div style="page-break-after: always;"></div>
+
 # 1. Introduction
 This report has analysed a fictional project 'Asterion Nexus' (see Appendix), identifying and deriving requirements from the case study. Base on these assumed requirements, this report proposes to guide the development of an executable and component-based software system that covers most of requirements. This report includes assumed requirments and UML diagrams of system components design.
 
@@ -94,7 +133,7 @@ Below is business process model of each main bussiness services in this system.
 ## 5.5. Record Management
 ![image](../png/RecordManagement.png)
 
-## 5.4. Project Management
+## 5.6. Project Management
 ![image](../png/ProjectManagement.png)
 
 # 6. Type Model
@@ -141,3 +180,25 @@ This table is showing assumed business rules from case study, each system requir
 Below is a diagram of system Interfaces of each main service components.
 
 ![image](../png/SystemInterfaces.png)
+
+# 8. Component Architecture
+
+## 8.1. Component Architecture Diagram
+Below is component diagram including main services and also React UI that used for receive user input and use Nexus system. This diagram shows dependencies of each components.
+
+![image](../png/ComponentArchitecture.png)
+
+## 8.2. Interaction Diagram
+
+Below is an interaction diagram that shows interaction between components.
+
+![image](../png/Interaction.png)
+
+
+<div style="page-break-after: always;"></div>
+
+## 9. Appendix: Case Study
+
+![PDF Page1](../png/caseStudy1.png)
+![PDF Page2](../png/caseStudy2.png)
+
