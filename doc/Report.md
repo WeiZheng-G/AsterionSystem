@@ -43,7 +43,7 @@ No explicit non-functionality requirements required from case study. However, th
 ## 3.1. Use Case
 In accordance with the above requirements, here is an user case diagram that inlcudes every involved users (see 2.2. User List) and main systems operations required.
 
-![image](../puml/UseCases.png)
+![image](../png/UseCases.png)
 
 ## 3.2. Use Case Descriptions
 Below is detailed descriptions table for each included user cases (see 3.1. Use Case).
@@ -68,6 +68,34 @@ Below is detailed descriptions table for each included user cases (see 3.1. Use 
 |View Project|All users except client|View existing project from database|1. Enter project id and view request<br>2. View project information from databse|-|
 |Database operation|Above request events|Receive request/Retrieve data/Response|1. Receive user/resource/assignment/record/project information query<br>2. Retrieve/Store data<br>3. response successful flag|2. Data not exist or store failed, response failed flag|
 |Storage space operation|Above request events|Receive request/Retrieve file/Response|1. Receive events request<br>2. Retrieve/Store resources and move/copy files into proper location<br>3. response successful flag|2. file not exist or store failed, response failed flag|
+
+# 4. Business Concept Model
+
+Below is business concept model that inlcudes business terms used in system.
+
+![image](../png/BusinessConceptModel.png)
+
+# 5. Business Process Model
+
+Below is business process model of each main bussiness services in this system.
+
+## 5.1. Login
+![image](../png/Login.png)
+
+## 5.2. Sign-up
+![image](../png/signup.png)
+
+## 5.3. Resource Management
+![image](../png/resourceManagement.png)
+
+## 5.4. Assignment Management
+![image](../png/AssignManagement.png)
+
+## 5.5. Record Management
+![image](../png/RecordManagement.png)
+
+## 5.4. Project Management
+![image](../png/ProjectManagement.png)
 
 # X. Business Rules
 |ID|Title|Constraints|Corresponding System Requirements|

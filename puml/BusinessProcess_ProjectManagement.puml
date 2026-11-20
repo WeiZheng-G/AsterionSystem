@@ -1,0 +1,66 @@
+@startuml ProjectManagement
+title ProjectManagement – Activity Diagram
+|User|
+start
+:Access system through browsers;
+:Login;
+|System|
+:Move to service page;
+if (is Administrator page?) then (yes)
+  :Show all services;
+else (no)
+  :Show only user services;
+endif
+|User|
+' Create Project
+if (Select service?) then (Create Project)
+    :Create new project and enter information;
+    :Click submit button;
+|System|
+    if (button) then (Success)
+        :Save project into database;
+        :Return successful message;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+' Manage Project Members
+|User|
+elseif (Select service?) then (Manage Project Members)
+    :list existing project and information;
+    :Click target project;
+|System|
+    if (button) then (Success)
+|User|
+        :View all members of project;
+        :Enter update members information and click button;
+|System|
+        if (button) then (Success)
+            :Save update into database;
+            :Return successful message;
+        else (Failed)
+            :Return failure message;
+        endif
+        stop
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+' View Project
+|User|
+elseif (Select service?) then (View Project)
+    :list existing Project;
+    :Click target Project;
+|System|
+    if (status?) then (Success)
+        :Return all information of Project;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+|User|
+else (logout)
+|System|
+endif
+stop
+@enduml

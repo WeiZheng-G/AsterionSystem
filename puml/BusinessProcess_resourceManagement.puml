@@ -1,0 +1,70 @@
+@startuml resourceManagement
+title resourceManagement – Activity Diagram
+|User|
+start
+:Access system through browsers;
+:Login;
+|System|
+:Move to service page;
+if (is Administrator page?) then (yes)
+  :Show all services;
+else (no)
+  :Show only user services;
+endif
+|User|
+' View/Download Resource
+if (Select service?) then (View/Download Resource)
+    :View list of resources;
+    :Click button;
+|System|
+    if (button) then (View)
+        :View resource;
+    else (Download)
+        :Download resource;
+    endif
+    Stop
+' Update Resource
+|User|
+elseif (Select service?) then (Update Resource)
+    :Upload new resource;
+    :Click update button;
+|System|
+    if (Status?) then (Success)
+        :Return successful message;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+' Review resource
+|User|
+elseif (Select service?) then (Review Resource - Admin only)
+    :View submitted resource;
+    :Click review button;
+|System|
+    if (status?) then (Approve)
+        :Approve resource;
+        :Return successful message;
+    else (Reject)
+        :Reject resource;
+        :Return rejection message;
+    endif
+    Stop
+' hisotry management
+|User|
+elseif (Select service?) then (History manage - Admin only)
+    :View all resource;
+    :Click delete button;
+|System|
+    if (status?) then (Success)
+        :delete old resource;
+        :Return successful message;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+|User|
+else (logout)
+|System|
+endif
+stop
+@enduml

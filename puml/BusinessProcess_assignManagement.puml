@@ -1,0 +1,59 @@
+@startuml AssignManagement
+title AssignManagement – Activity Diagram
+|User|
+start
+:Access system through browsers;
+:Login;
+|System|
+:Move to service page;
+if (is Administrator page?) then (yes)
+  :Show all services;
+else (no)
+  :Show only user services;
+endif
+|User|
+' Assign
+if (Select service?) then (Assign)
+    :View list of engineers;
+    :Click target enginner;
+|System|
+    if (button) then (success)
+        :Update database;
+        :Return successful message;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+' Manage availability
+|User|
+elseif (Select service?) then (Manage Availability - Admin only)
+    :View list of engineers;
+    :Click target enginner;
+    :Enter update information;
+    :CLick confirm button;
+|System|
+    if (Status?) then (Success)
+        :Update database;
+        :Return successful message;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+' View Assignment
+|User|
+elseif (Select service?) then (View Assignment)
+    :View list of assignment;
+    :Click target assignment;
+|System|
+    if (status?) then (Success)
+        :Return full information;
+    else (Failed)
+        :Return failure message;
+    endif
+    Stop
+|User|
+else (logout)
+|System|
+endif
+stop
+@enduml

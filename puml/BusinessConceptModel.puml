@@ -1,0 +1,36 @@
+@startuml BusinessConceptModel
+left to right direction
+' skinparam linetype ortho
+' user management
+class User
+class Account
+class AccountType
+class ID
+class Password
+User "1" -- "0..*" Account : owns
+Account "1" -- "1" ID : has
+ID "1" -- "1" Password : uses
+ID "1" -- "1" AccountType : has
+' resource management
+class resource
+class resourceType
+User "1" -- "0..*" resource : views/owns
+resource "1" -- "1" resourceType : has
+' Assignment management
+class Engineer
+class Inspection
+User "1" -- "0..*" Engineer : assigns
+Engineer "1" -- "0..*" Inspection : assigned
+' Project Management
+class Project
+User "1" -- "0..*" Project : views/joins
+' databse
+class database
+database "1" -- "0..*" resource : saves
+database "1" -- "0..*" Project : saves
+database "1" -- "0..*" Account : saves
+database "1" -- "0..*" Engineer : saves
+' storagespace
+class StorageSpace
+StorageSpace "1" -- "0..*" resource
+@enduml

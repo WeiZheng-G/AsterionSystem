@@ -1,0 +1,17 @@
+@startuml sign up
+title Sign-up – Activity Diagram
+|User|
+start
+:Access system through browsers;
+:Click sign up button;
+:Enter sign up information;
+|System|
+:Request database;
+if (is duplicated?) then (yes)
+  :Return error message;
+else (no)
+  :Save inforamtion into databse;
+  :Return successful message;
+endif
+stop
+@enduml

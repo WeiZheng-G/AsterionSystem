@@ -1,0 +1,20 @@
+@startuml Login
+title Login – Activity Diagram
+|User|
+start
+:Access system through browsers;
+:Enter ID and password;
+:Click login button;
+|System|
+:Request database;
+if (ID/password available?) then (yes)
+  if (is administrator?) then (yes)
+    :Move to administrator page;
+  else (no)
+    :Move to user page;
+  endif
+else (no)
+  :Return error message;
+endif
+stop
+@enduml
