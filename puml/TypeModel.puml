@@ -4,20 +4,28 @@ left to right direction
 class User {
     Name: String
     Account: Account
+
+    +changeName(Name: String): void
 }
 class Account {
     userID: ID
     password: Password
     role: AccountType
+
+    +addAccount(ID: ID, password: Password, role: AccountType): void
 }
 class AccountType {
     role: String
+
+    +changeRole(role: String): void
 }
 class ID {
     ID: Integer
 }
 class Password {
     password: String
+
+    +changePassword(password: String): void
 }
 User "1" -- "0..*" Account : owns
 Account "1" -- "1" ID : has
@@ -25,14 +33,22 @@ ID "1" -- "1" Password : uses
 ID "1" -- "1" AccountType : has
 ' resource management
 class resource{
+    ID: Integer
     Name: String
     Size: Integer
     Owner: User
     Date: date
     Type: resourceType
+
+    +ViewResource(ID: Integer): void
+    +DownloadResource(ID: Integer): void
+    +reviewResource(ID: Integer): void
+    +changeResource(ID: Integer): void
 }
 class resourceType{
     Type: String
+
+    +changeType(Type: String): void
 }
 User "1" -- "0..*" resource : views/owns
 resource "1" -- "1" resourceType : has
@@ -41,12 +57,20 @@ class AssignTicket{
     ID: Integer
     Engineer: User
     Date: date
+
+    +assignRequest(Engineer: User): Integer
+    +assignCancel(ID: Integer): Integer
+    +viewAssign(ID: Integer): void
 }
 User "1" -- "0..*" AssignTicket : assigns
 ' Record management
 class Record{
     ID: Integer
     Owner: AssignTicket
+
+    +createTicket(Owner: AssignTicket): Integer
+    +viewTicket(ID: Integer): void
+    +updateTicket(ID: Integer): Integer
 }
 AssignTicket "1" -- "0..*" Record : Creates
 ' Project Management
@@ -54,6 +78,9 @@ class Project{
     ID: Integer
     Owner: User
     Date: date
+
+    +createProject(): void
+    +changeMember(ID: Integer): Integer
 }
 User "1" -- "0..*" Project : views/joins
 @enduml

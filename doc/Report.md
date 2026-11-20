@@ -136,3 +136,8 @@ This table is showing assumed business rules from case study, each system requir
 |CT11|Download|Resource can be download to local and view in offline.|SR02,SR07|
 |CT12|Record storage|Store human resources records employment status, the project system records membership, and clients maintain separate lists of authorised personnel.|SR06|
 |CT13|Overall constraints|It has not agreed which source should prevail when records conflict, when ongoing work should be interrupted, or how much historical information different participants should retain.|-|
+
+## 7.2. System Interfaces
+Below is a diagram of system Interfaces of each main service components.
+
+![image](../png/SystemInterfaces.png)

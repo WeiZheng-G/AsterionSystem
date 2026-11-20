@@ -1,0 +1,47 @@
+@startuml SystemInterfaces
+left to right direction
+rectangle Nexus {
+    interface "userManagement" {
+        +login()
+        +signup()
+        +accountManage()
+    }
+    interface "resourceManagement" {
+        +viewResource()
+        +downloadResource()
+        +updateResource()
+        +reviewResource()
+        +resourceManage()
+    }
+    interface "assignManagement" {
+        +assignShowList()
+        +assign()
+        +viewAssign()
+        +manageAvailability()
+    }
+    interface "recordManagement" {
+        +createRecord()
+        +viewRecord()
+        +updateRecord()
+    }
+    interface "projectManagement" {
+        +createProject()
+        +viewProject()
+        +addMember()
+        +removeMember()
+    }
+    interface "dataBase" {
+        +createRecord()
+        +getRecord()
+        +updateRecord()
+        +removeRecord()
+    }
+    interface "storageSpace" {
+        +createFile()
+        +findFile()
+        +copyFile()
+        +updateFile()
+        +removeFile()
+    }
+}
+@enduml
