@@ -151,7 +151,7 @@ Below is type model of each elements from bussiness concept model, and an audit 
 |Account|Account<br>ID<br>Password|Retained/Extracted|Extract into separate detailed type|
 |resource|resource<br>resourceType|Retained/Extracted|Extract into separate detailed type|
 |Assignment|AssignTicket|Refined|Refined into more detailed type using User type|
-|Inspection|-|Discarded|Not neccessary in system|
+|Inspection|-|Discarded|Not necessary in system|
 |Record|Record|Retained/Refined|Retained and refined into detailed type using AssignTicket type|
 |Project|Project|Retained/Refined|Retained and refined into detailed type|
 
