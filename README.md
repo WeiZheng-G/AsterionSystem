@@ -1,5 +1,5 @@
 ## Introduction
-This is a coursework of finction project 'AsterionNexus', aiming to practise software component design and implementation.
+This is a coursework of finction project, aiming to practise software component design and implementation.
 
 ## Project case study
 [Asterion Nexus](doc/Casestudy-AsterionNexus.pdf)  *with notes*
