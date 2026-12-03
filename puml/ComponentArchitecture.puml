@@ -4,7 +4,6 @@ left to right direction
 ' UI
 rectangle "Browser" {
     actor user
-    component "React UI" as UI
 }
 ' Backend
 rectangle "Nexus" {
@@ -37,7 +36,6 @@ rectangle "Nexus" {
     ST - STI
 }
 ' Associations
-UI --( UserI
 UM --( AssignI
 UM --( RecordI
 UM --( ProjectI
@@ -51,5 +49,5 @@ ReM --( DBI
 
 ReM --( STI
 
-user --> UI
+user --> UserI
 @enduml

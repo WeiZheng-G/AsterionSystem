@@ -1,7 +1,7 @@
 @startuml Interaction
 
 actor User
-participant "React" as B
+participant "Browser" as B
 participant "UserManagement" as UM
 participant "ResourceManagement" as ReM
 participant "Record/Assign/Project Management" as RM
