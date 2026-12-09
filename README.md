@@ -7,7 +7,7 @@ This is a coursework of finction project, aiming to practise software component 
 Origin: [pdf](doc/Casestudy-AsterionNexus_copy.pdf)
 
 ## Design summary
-[Report](doc/Report.pdf) #Incomplete
+[Report](doc/Report.pdf)
 
 ## Implementation
 
