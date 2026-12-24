@@ -1,0 +1,61 @@
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import sendRequest from "./handler";
+import "../App.css";
+
+interface LoginResponse {
+    message: string;
+    userId: number;
+}
+
+export default function Login() {
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+
+    const navigate = useNavigate();
+
+    async function handleLogin(): Promise<void> {
+        const result = await sendRequest<LoginResponse>({
+            url: "http://localhost:8080",
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: {
+                username,
+                password
+            }
+        });
+
+        if (true) {
+            navigate("/dashboard", { state: { username: username } });
+        } else {
+            console.log("Login failed:", result.error);
+        }
+    }
+
+    return (
+        <div className="container">
+            <div className="login-box">
+                <h2 className="title">Asterion</h2>
+
+                <input
+                    type="text"
+                    placeholder="Username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                />
+
+                <input
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+
+                <button onClick={handleLogin}>Login</button>
+                <button>Sign up</button>
+            </div>
+        </div>
+    );
+}
