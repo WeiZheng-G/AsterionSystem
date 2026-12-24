@@ -54,7 +54,7 @@ export default function Login() {
                 />
 
                 <button onClick={handleLogin}>Login</button>
-                <button>Sign up</button>
+                <button onClick={() => navigate("/signup")}>Sign up</button>
             </div>
         </div>
     );

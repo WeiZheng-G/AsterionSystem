@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Login from "./component/Login";
+import SignUp from "./component/SignUp";
 import Dashboard from "./component/Dashboard";
 import DashboardHome from "./component/DashboardHome";
 import UserManagement from "./component/UserManagement";
@@ -13,6 +14,7 @@ export default function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/dashboard" element={<Dashboard />}>
           <Route index element={<DashboardHome />} />
           <Route path="user-management" element={<UserManagement />} />
