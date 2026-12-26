@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import sendRequest from "./handler";
+import sendRequest from "../utility/handler";
 import "../App.css";
 
 interface SignUpResponse {
