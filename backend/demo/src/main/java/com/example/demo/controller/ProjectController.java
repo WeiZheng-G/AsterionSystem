@@ -15,14 +15,14 @@ import com.example.demo.service.ResourceService;
 @RequestMapping("/api/project")
 @CrossOrigin("http://localhost:5173")
 public class ProjectController {
-    private final ProjectService ProjecService;
+    // private final ProjectService ProjecService;
 
-    public ProjecController(ProjecService ProjecService) {
-        this.ProjecService = ProjecService;
-    }
+    // public ProjecController(ProjecService ProjecService) {
+    //     this.ProjecService = ProjecService;
+    // }
 
-    @GetMapping
-    public List<ProjectResponse> getResources(@RequestParam("userId") Long userId) {
-        return resourceService.getResources(userId);
-    }
+    // @GetMapping
+    // public List<ProjectResponse> getResources(@RequestParam("userId") Long userId) {
+    //     return resourceService.getResources(userId);
+    // }
 }
