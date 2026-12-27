@@ -25,7 +25,7 @@ public class UserRepository {
     public Optional<LoginResponse> findByUsername(String username, String password) {
 
         String sql = sqlFileLoader.load(
-                "sql/user/select_user.sql");
+                "sql/select_user.sql");
 
         var params = new MapSqlParameterSource()
                 .addValue("username", username)
@@ -44,7 +44,7 @@ public class UserRepository {
     public int insertUser(String username, String password) {
 
         String sql = sqlFileLoader.load(
-                "sql/user/insert_user.sql");
+                "sql/insert_user.sql");
 
         var params = new MapSqlParameterSource()
                 .addValue("username", username)

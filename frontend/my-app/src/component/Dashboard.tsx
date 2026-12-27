@@ -3,6 +3,7 @@ import { useLocation, Link, Outlet } from "react-router";
 export default function Dashboard() {
     const location = useLocation();
     const username = location.state?.username;
+    const userId = location.state?.userId;
 
     return (
         <div className="dashboard-container">
@@ -18,7 +19,7 @@ export default function Dashboard() {
                 </nav>
 
                 <nav>
-                    <Link to="/dashboard/resource-management">
+                    <Link to="/dashboard/resource-management" state={{userId}}>
                         Resource
                     </Link>
                 </nav>

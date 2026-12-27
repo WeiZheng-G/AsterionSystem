@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import sendRequest from "../utility/handler";
+import sendRequest from "../utility/HTTPhandler";
 import "../App.css";
 
 interface LoginResponse {
@@ -29,7 +29,7 @@ export default function Login() {
         });
 
         if (result.success == true && result.data?.message == "OK") {
-            navigate("/dashboard", { state: { username: username } });
+            navigate("/dashboard", { state: { username: username , userId: result.data.userId}});
         } else {
             alert("Failed. User or Password unmatching.")
         }

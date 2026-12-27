@@ -2,7 +2,7 @@ interface RequestConfig {
     url: string;
     method: string;
     headers?: Record<string, string>;
-    body?: object;
+    body?: object | FormData;
 }
 
 interface API_Respoonse<T> {
@@ -14,12 +14,22 @@ interface API_Respoonse<T> {
 export default async function sendRequest<T>(config: RequestConfig): Promise<API_Respoonse<T>> {
 
     try {
+
+        const isFormData = config.body instanceof FormData;
+
         const response = await fetch(config.url, {
             method: config.method,
-            headers: config.headers,
+            headers: isFormData
+                ? config.headers
+                : {
+                    "Content-Type": "application/json",
+                    ...config.headers
+                },
             body: config.body === undefined
                 ? undefined
-                : JSON.stringify(config.body)
+                : isFormData
+                    ? config.body
+                    : JSON.stringify(config.body)
         })
 
         if (!response.ok) {
