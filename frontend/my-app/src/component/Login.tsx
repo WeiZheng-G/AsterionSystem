@@ -16,7 +16,7 @@ export default function Login() {
 
     async function handleLogin(): Promise<void> {
         const result = await sendRequest<LoginResponse>({
-            url: "http://localhost:8080",
+            url: "http://localhost:8080/api/auth",
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -27,7 +27,8 @@ export default function Login() {
             }
         });
 
-        if (true) {
+        console.log(result);
+        if (result.success == true && result.data?.message == "OK") {
             navigate("/dashboard", { state: { username: username } });
         } else {
             console.log("Login failed:", result.error);
