@@ -4,8 +4,7 @@ import sendRequest from "../utility/handler";
 import "../App.css";
 
 interface SignUpResponse {
-    message: string;
-    userId: number;
+    status: number;
 }
 
 export default function SignUp() {
@@ -16,7 +15,7 @@ export default function SignUp() {
 
     async function handleLogin(): Promise<void> {
         const result = await sendRequest<SignUpResponse>({
-            url: "http://localhost:8080",
+            url: "http://localhost:8080/api/signup",
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -27,11 +26,11 @@ export default function SignUp() {
             }
         });
 
-        if (true) {
+        if (result.success == true && result.data?.status > 0) {
             alert("Successed. Welcome to Asterion!")
             navigate("/");
         } else {
-            console.log("Failed:", result.error);
+            alert("Failed. User existed or unknown error.")
         }
     }
 

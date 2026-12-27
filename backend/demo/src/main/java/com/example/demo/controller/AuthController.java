@@ -8,17 +8,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.DTO.LoginRequest;
 import com.example.demo.DTO.LoginResponse;
+import com.example.demo.service.LoginService;
 
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin("http://localhost:5173")
 public class AuthController {
+
+    private final LoginService loginService;
+
+    public AuthController(LoginService loginService) {
+        this.loginService = loginService;
+    }
+
     @PostMapping
     public LoginResponse authenticatResponse(@RequestBody LoginRequest request) {
-        if (request.username().equals("Wei")) {
-            return new LoginResponse("OK", 123);
-        } else {
-            return new LoginResponse("NG", 123);
-        }
+        return loginService.login(request.username(), request.password());
     }
 }

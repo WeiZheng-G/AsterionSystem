@@ -6,6 +6,7 @@ import "../App.css";
 interface LoginResponse {
     message: string;
     userId: number;
+    username: string;
 }
 
 export default function Login() {
@@ -27,11 +28,10 @@ export default function Login() {
             }
         });
 
-        console.log(result);
         if (result.success == true && result.data?.message == "OK") {
             navigate("/dashboard", { state: { username: username } });
         } else {
-            console.log("Login failed:", result.error);
+            alert("Failed. User or Password unmatching.")
         }
     }
 
