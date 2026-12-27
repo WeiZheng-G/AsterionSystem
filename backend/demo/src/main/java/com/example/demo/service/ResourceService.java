@@ -3,11 +3,17 @@ package com.example.demo.service;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.UUID;
 
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.demo.DTO.ResourceDownloadData;
 import com.example.demo.DTO.ResourceResponse;
 import com.example.demo.repository.ResourceRepository;
 
@@ -47,5 +53,31 @@ public class ResourceService {
                 filePath.toString());
 
         return new ResourceResponse(id, fileName, file.getSize());
+    }
+
+    public List<ResourceResponse> getResources(Long userId) {
+        return resourceRepository.findByUserId(userId);
+    }
+
+    public ResponseEntity<org.springframework.core.io.Resource> download(
+            Long id, Long userId) {
+
+        ResourceDownloadData data = resourceRepository.findById(id, userId);
+
+        Path filePath = Path.of(data.storagePath());
+
+        if (!Files.isRegularFile(filePath)) {
+            throw new IllegalArgumentException("File does not exist");
+        }
+
+        FileSystemResource fileResource = new FileSystemResource(filePath);
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + data.fileName() + "\"")
+                .contentLength(data.size())
+                .body(fileResource);
     }
 }

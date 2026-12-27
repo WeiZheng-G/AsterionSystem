@@ -26,7 +26,7 @@ export default function SignUp() {
             }
         });
 
-        if (result.success == true && result.data?.status > 0) {
+        if (result.success && result.data?.status > 0) {
             alert("Successed. Welcome to Asterion!")
             navigate("/");
         } else {

@@ -29,7 +29,7 @@ export default function Login() {
         });
 
         if (result.success == true && result.data?.message == "OK") {
-            navigate("/dashboard", { state: { username: username , userId: result.data.userId}});
+            navigate("/dashboard", { state: { userId: result.data.userId}});
         } else {
             alert("Failed. User or Password unmatching.")
         }
