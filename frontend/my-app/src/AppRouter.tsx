@@ -3,7 +3,6 @@ import Login from "./component/Login";
 import SignUp from "./component/SignUp";
 import Dashboard from "./component/Dashboard";
 import DashboardHome from "./component/DashboardHome";
-import UserManagement from "./component/UserManagement";
 import ResourceManagement from "./component/ResourceManagement";
 import AssignManagement from "./component/AssignManagement";
 import RecordManagement from "./component/RecordManagement";
@@ -17,7 +16,6 @@ export default function AppRouter() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/dashboard" element={<Dashboard />}>
           <Route index element={<DashboardHome />} />
-          <Route path="user-management" element={<UserManagement />} />
           <Route path="resource-management" element={<ResourceManagement />} />
           <Route path="assign-management" element={<AssignManagement />} />
           <Route path="record-management" element={<RecordManagement />} />

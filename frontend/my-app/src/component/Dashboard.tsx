@@ -42,12 +42,6 @@ export default function Dashboard() {
                 </nav>
 
                 <nav>
-                    <Link to="/dashboard/user-management" state={{userId}}>
-                        User Management
-                    </Link>
-                </nav>
-
-                <nav>
                     <Link to="/">
                         Log out
                     </Link>
