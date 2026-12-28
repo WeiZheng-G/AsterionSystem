@@ -8,8 +8,8 @@ BACKEND_DIR="$ROOT_DIR/backend/demo"
 FRONTEND_DIR="$ROOT_DIR/frontend/my-app"
 
 # Database configuration
-DB_NAME="asterion"
-DB_USER="postgres"
+DB_NAME="mydb"
+DB_USER="myuser"
 DB_HOST="localhost"
 DB_PORT="5432"
 
