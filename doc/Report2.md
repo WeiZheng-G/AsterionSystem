@@ -91,9 +91,6 @@ UI image:
 ![image](../png/DashBoard.png)
 
 
-[Download and play demonstration video](https://github.com/WeiZheng-G/AsterionSystem/tree/main/video/ResourceManagement.mp4)
-
-
 ## 4.3. Resource Management
 
 This component could upload a file and save it in specific storage space and also record its information(including storage path) in database.
@@ -101,7 +98,7 @@ User could list the objects what they uploaded and download them.
 
 File is saved in backend/demo/uploads and its location information will be saved in daatbase.
 
-[Download and play demonstration video](https://github.com/WeiZheng-G/AsterionSystem/tree/main/video/deployment.mp4)
+[Download and play demonstration video](https://github.com/WeiZheng-G/AsterionSystem/tree/main/video/ResourceManagement.mp4)
 
 // Component Assignment, Record, Project  cannot upload a file but a record.
 
@@ -182,7 +179,7 @@ http://localhost:5173
 
 - Demonstration
 
-[Watch deployment demonstration](./video/deployment.mp4)
+[Download and play demonstration video](https://github.com/WeiZheng-G/AsterionSystem/tree/main/video/deployment.mp4)
 
 
 ## 5.2. For Windows
