@@ -1,0 +1,44 @@
+
+@startuml SystemArchitecture
+
+left to right direction
+skinparam componentStyle uml2
+skinparam linetype ortho
+
+actor User
+
+package "Frontend: React + TypeScript" {
+    component "User Management" as UM
+    component "Dashboard" as Dashboard
+    component "Pages" as Frontend {
+        component "Project Management" as PM
+        component "Assignment Management" as AM
+        component "Record Management" as RM
+        component "Resource Management" as ReM
+    }
+}
+
+package "Backend: Spring Boot" {
+    component "REST API" as API
+
+    component "Controllers" as Controllers
+    component "Services" as Services
+    component "Repositories" as Repositories
+
+    API --> Controllers
+    Controllers --> Services
+    Services --> Repositories
+}
+
+database "PostgreSQL Database" as DB
+
+folder "File Storage" as FS
+
+User --> UM : HTTP
+UM --> Dashboard : Routing
+Dashboard --> Frontend : Routing
+Frontend --> API : REST API / HTTP
+Repositories --> DB : SQL / JDBC
+Services --> FS : File operations
+
+@enduml
