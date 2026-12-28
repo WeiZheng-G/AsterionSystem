@@ -10,6 +10,12 @@ FRONTEND_DIR="$ROOT_DIR/frontend/my-app"
 BACKEND_PID=""
 FRONTEND_PID=""
 
+# Database configuration
+DB_NAME="asterion"
+DB_USER="Asterion"
+DB_HOST="localhost"
+DB_PORT="5432"
+
 cleanup() {
     echo
     echo "Stopping AsterionSystem..."
@@ -24,20 +30,54 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 # Check prerequisites
-for command in java node npm; do
+for command in java node npm psql pg_isready; do
     if ! command -v "$command" >/dev/null 2>&1; then
         echo "Error: $command is not installed."
         exit 1
     fi
 done
 
+# Check frontend dependencies
 if [[ ! -d "$FRONTEND_DIR/node_modules" ]]; then
     echo "Error: Frontend dependencies are missing."
     echo "Run your initialization script first."
     exit 1
 fi
 
+# Database connection
+echo "Connecting to PostgreSQL..."
+
+if ! pg_isready -h "$DB_HOST" -p "$DB_PORT" >/dev/null 2>&1; then
+    echo "Error: PostgreSQL is not running."
+    exit 1
+fi
+
+read -rsp "Database password for $DB_USER: " DB_PASSWORD
+echo
+
+export PGPASSWORD="$DB_PASSWORD"
+
+if ! psql \
+    -h "$DB_HOST" \
+    -p "$DB_PORT" \
+    -U "$DB_USER" \
+    -d "$DB_NAME" \
+    -c "SELECT 1;" >/dev/null 2>&1; then
+
+    echo "Error: Database connection failed."
+    unset PGPASSWORD DB_PASSWORD
+    exit 1
+fi
+
+echo "Database connected successfully."
+
+# Spring Boot uses DB_PASSWORD
+export DB_PASSWORD
+
+unset PGPASSWORD
+
 # Start backend
+echo
 echo "Starting Spring Boot backend..."
 
 cd "$BACKEND_DIR"
@@ -66,8 +106,9 @@ echo
 echo "===================================="
 echo " AsterionSystem is starting"
 echo "===================================="
-echo " Backend:  http://localhost:8080"
-echo " Frontend: http://localhost:5173"
+echo " Database:  $DB_NAME"
+echo " Backend:   http://localhost:8080"
+echo " Frontend:  http://localhost:5173"
 echo
 echo "Press Ctrl+C to stop both services."
 
