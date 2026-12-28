@@ -103,7 +103,7 @@ Use React router feature to handle compnent(page) redirect routing.
 
 ![image](./png/springboot_httprouter.png)
 
-#### 4.5. Database operation(Sample)
+#### 4.6. Database operation(Sample)
 
 Database operation sequence is as following:
 
@@ -122,6 +122,16 @@ Receive request from HTTProuter -> Start Service -> Call repository(run SQL via 
 ![image](./png/DTO.png)
 
 ![image](./png/SQL.png)
+
+#### 4.7. File Storage/Retrieve
+
+- Save file that passed by frontend into specific folder and record location information into database
+
+![image](./png/filestorage.png)
+
+- Retrieve file location from database and copy that file back to frontend
+
+![image](./png/fileretrieve.png)
 
 ### 5. Deployment
 
