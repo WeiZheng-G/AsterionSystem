@@ -58,22 +58,6 @@ else
     echo "Database already exists: $DB_NAME"
 fi
 
-# Execute SQL initialization files
-SQL_DIR="$BACKEND_DIR/src/main/resources/sql"
-
-if [[ -d "$SQL_DIR" ]]; then
-    for sql_file in "$SQL_DIR"/*.sql; do
-        [[ -f "$sql_file" ]] || continue
-
-        echo "Executing: $(basename "$sql_file")"
-
-        psql -h "$DB_HOST" -p "$DB_PORT" \
-            -U "$DB_USER" -d "$DB_NAME" \
-            -v ON_ERROR_STOP=1 \
-            -f "$sql_file"
-    done
-fi
-
 unset PGPASSWORD
 
 # Backend dependencies
