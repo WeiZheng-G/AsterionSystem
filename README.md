@@ -137,3 +137,53 @@ Receive request from HTTProuter -> Start Service -> Call repository(run SQL via 
 ### 5. Deployment
 
 This application could run any plaform(Linux, Windows, MacOS) if you have satisfied the requirement above (See 2. Introduction).
+
+Once you installed all frameworks above, you can run script below to initalise and run application.
+
+#### Script for Linux or MacOS:
+
+- Clone application to local folder
+
+```
+git clone https://github.com/WeiZheng-G/AsterionSystem.git
+cd AsterionSystem
+ls -l
+```
+
+- Initialization (Check dependencies and setup Postgres)
+
+```
+./init.sh
+```
+
+- Boot react and springboot
+
+```
+./run.sh
+```
+- Open a browser and enter:
+```
+http://localhost:5173
+```
+
+- Demonstration
+
+
+
+
+#### For Windows
+
+Since I'm not using windows and it's just a coursework, I didn't prepare automated script for windows user.
+if you want to use this application in windows, please setup Postgres manually
+
+Make sure you have set Postgres user(and save it as enviroment variable below) and specific database. Or you can change these values.
+
+![image](./png/postgres.png)
+
+Once you setup, move to backend/demo and frontend/my-app run boot command manually:
+```
+npm run dev //React
+mvnw spring-boot:run //SpringBoot
+```
+
+### 6. Conclusion
