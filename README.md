@@ -64,8 +64,6 @@ UI image:
 
 ![image](./png/Login_UserManagement.png)
 
-
-
 #### 4.2. DashBoard
 
 Include sidebar to list and implement navigation of child components, render each component in body part.
@@ -77,13 +75,7 @@ UI image:
 
 - Click [Resource]
 
-![image](./png/DashBoard.png)
-
-<video src="./video/Login.mp4"
-       controls
-       width="100%">
-</video>
-
+https://github.com/user-attachments/assets/a5b2a8c2-c895-465c-b3d3-981cdbaf0b14
 
 #### 4.3. Resource Management
 
@@ -92,10 +84,7 @@ User could list the objects what they uploaded and download them.
 
 File is saved in backend/demo/uploads and its location information will be saved in daatbase.
 
-<video src="./video/ResourceManagement.mp4"
-       controls
-       width="100%">
-</video>
+https://github.com/user-attachments/assets/2e5eb916-2597-4afb-8775-34d29d1b1081
 
 // Component Assignment, Record, Project  cannot upload a file but a record.
 
@@ -168,11 +157,7 @@ http://localhost:5173
 
 - Demonstration
 
-<video src="./video/deployment.mp4"
-       controls
-       width="100%">
-</video>
-
+https://github.com/user-attachments/assets/ff16918e-d27e-4f87-897e-172efba4eacf
 
 #### For Windows
 
