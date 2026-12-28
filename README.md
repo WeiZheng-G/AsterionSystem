@@ -40,7 +40,7 @@ Frontend: Using React and TypeScript+HTML+CSS to implement UI running on browser
 
 Backend: Using SpringBoot and REST API to handle HTTP request/JSON from frontend and run JAVA business logic to operate data via PostgreSQL databse.
 
-### 4. Key Components
+### 4. Type Model Implementation
 
 #### 4.1. User Management
 
@@ -168,7 +168,10 @@ http://localhost:5173
 
 - Demonstration
 
-
+<video src="./video/deployment.mp4"
+       controls
+       width="100%">
+</video>
 
 
 #### For Windows
@@ -187,3 +190,5 @@ mvnw spring-boot:run //SpringBoot
 ```
 
 ### 6. Conclusion
+
+This coursework has experienced from business analysis, design to implementation and deployment. It also provides a principal and implementation about frontend UI, backend logic, data consistency and communication between components. And it gives a slight overview about modern application architecture and principal of modularization.
