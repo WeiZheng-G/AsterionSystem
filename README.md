@@ -134,6 +134,6 @@ Receive request from HTTProuter -> Start Service -> Call repository(run SQL via 
 
 ![image](./png/SQL.png)
 
-5. Deployment
+### 5. Deployment
 
 This application could run any plaform(Linux, Windows, MacOS) if you have satisfied the requirement above (See 2. Introduction).
